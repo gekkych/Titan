@@ -1,0 +1,30 @@
+using System.Linq;
+using Code.GameSession;
+using Code.Player;
+
+namespace Code.Core.Controls.FSM
+{
+    public class GameSessionState : IGameState
+    {
+        private Service _service;
+        public GameSessionState(Service s)
+        {
+            _service = s;
+        }
+        public void Enter()
+        {
+            GameSessionContext ctx = new(_service);
+            var playerPlaceholder = _service.Get<PlayerDBData>().DB.players.First();
+            var bus = new EventBus();
+            ctx.Register(bus);
+            ctx.Register(new PlayerService(bus){ SelectedPlayer = playerPlaceholder });
+            
+            _service.Get<SceneLoader>().LoadScene("GameSession", ctx);
+        }
+
+        public void Exit()
+        {
+
+        }
+    }
+}

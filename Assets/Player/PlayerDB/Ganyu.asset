@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 115c02781ad341789c5d6076a9bdc0d2, type: 3}
+  m_Name: Ganyu
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Player.CharacterDef
+  Name: Ganyu
+  Prefab: {fileID: 7424279299500205105, guid: 7ecb85cfacb872316adfbb2ac8a6c89f, type: 3}
+  Icon: {fileID: 3771557208617337765, guid: 16c3d84f9d5b39945acab26355f7183c, type: 3}
