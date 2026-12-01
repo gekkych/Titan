@@ -1,7 +1,9 @@
 using System;
-using Code.Core.Controls.FSM;
+using Code.Core.Controls;
+using Code.Core.FSM;
+using Code.Entity.Enemy;
 using Code.Player;
-using Debug;
+using DebugUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Code.Core
@@ -10,6 +12,7 @@ namespace Code.Core
     {
         [SerializeField] private InputActionAsset action;
         [SerializeField] private PlayerDB playerDB;
+        [SerializeField] private EnemyPrefabs enemyDB;
         
         private Service _service;
         private GameFSM _gameFsm;
@@ -27,6 +30,9 @@ namespace Code.Core
 
             CreateSubsystem<PlayerDBData>("PlayerDB", 
                 data => data.Init(playerDB));
+
+            CreateSubsystem<EnemyDBData>("EnemyDB",
+                data => data.Init(enemyDB));
             
             var fsm = CreateSubsystem<GameFSM>("FSM");
             
@@ -38,7 +44,7 @@ namespace Code.Core
             fsm.Initialize(new MainMenuState(_service));
         }
         
-        private T CreateSubsystem<T>(string objectName, Action<T> init = null, bool register = true) where T : Component
+        private T CreateSubsystem<T>(string objectName, Action<T> init = null, bool register = true) where T: Component
         {
             var obj = new GameObject(objectName);
             obj.transform.SetParent(transform);

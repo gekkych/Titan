@@ -2,11 +2,12 @@ using System.Linq;
 using Code.GameSession;
 using Code.Player;
 
-namespace Code.Core.Controls.FSM
+namespace Code.Core.FSM
 {
     public class GameSessionState : IGameState
     {
         private Service _service;
+        public GameSessionContext Context { get; private set; }
         public GameSessionState(Service s)
         {
             _service = s;
@@ -19,6 +20,7 @@ namespace Code.Core.Controls.FSM
             ctx.Register(bus);
             ctx.Register(new PlayerService(bus){ SelectedPlayer = playerPlaceholder });
             
+            Context = ctx;
             _service.Get<SceneLoader>().LoadScene("GameSession", ctx);
         }
 

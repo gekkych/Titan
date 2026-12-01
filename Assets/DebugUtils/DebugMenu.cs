@@ -1,8 +1,9 @@
 using Code.Core;
-using Code.Core.Controls.FSM;
+using Code.Core.Controls;
+using Code.Core.FSM;
 using UnityEngine;
 
-namespace Debug
+namespace DebugUtils
 {
     public class DebugMenu : MonoBehaviour
     {
@@ -15,11 +16,14 @@ namespace Debug
             _s = s;
             _fsm = _s.Get<GameFSM>();
             _input = _s.Get<InputModeController>();
+            
+            var a = gameObject.AddComponent<SpawnEnemyDebug>();
+            a.Init(_s, _input);
         }
 
         private void OnGUI()
         {
-            if (!_input.DebugMode) return;
+            if (_input.CurrentMode != InputModes.Debug) return;
             DebugLabel();
             FSMMenu();
             

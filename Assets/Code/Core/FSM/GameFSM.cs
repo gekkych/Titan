@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Code.Core.Controls.FSM
+namespace Code.Core.FSM
 {
     
     public class GameFSM : MonoBehaviour

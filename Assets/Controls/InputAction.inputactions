@@ -14,6 +14,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "Draw",
+                    "type": "Button",
+                    "id": "aa6d297f-b81c-4ce2-a275-613054e4aebc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -71,6 +80,17 @@
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "0884221d-93d5-4240-be50-c600be433256",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Draw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -92,7 +112,7 @@
                 {
                     "name": "",
                     "id": "eed7dbea-ec11-443d-b601-18074084ca58",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/backquote",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -107,7 +127,7 @@
             "id": "20ba9c50-6d34-4075-8ee0-22dddfb663d2",
             "actions": [
                 {
-                    "name": "New action",
+                    "name": "SpawnEnemy",
                     "type": "Button",
                     "id": "2e870d00-9751-4387-9a1c-bf03a693aaea",
                     "expectedControlType": "",
@@ -120,11 +140,79 @@
                 {
                     "name": "",
                     "id": "a1cb0d1d-aaea-40bb-8b0d-f39705bb45fe",
-                    "path": "",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "SpawnEnemy",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Drawing",
+            "id": "936e66c8-6912-4786-bb9e-9d3feba75aaf",
+            "actions": [
+                {
+                    "name": "MousePos",
+                    "type": "Value",
+                    "id": "c77473f2-64ba-45c4-b1c1-1910996adf2e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Exit",
+                    "type": "Button",
+                    "id": "513ddacb-3eb7-4714-8700-fac5f55959e9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "StartedDraw",
+                    "type": "Button",
+                    "id": "85a4e030-024d-40ae-a79f-0c7b29ff82bf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "8b86ee34-b0b8-4459-a6bd-a82029d418af",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Exit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6606d847-c7a4-4a51-9fea-00fbdfa2f08b",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MousePos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "352140fb-d174-4a1e-a268-f060e2fbc520",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StartedDraw",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

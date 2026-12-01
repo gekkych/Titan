@@ -1,4 +1,3 @@
-using System;
 using Code.GameSession;
 using Code.GameSession.Events;
 using UnityEngine;

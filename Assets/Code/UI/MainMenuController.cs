@@ -1,5 +1,5 @@
 using Code.Core;
-using Code.Core.Controls.FSM;
+using Code.Core.FSM;
 using UnityEngine;
 using UnityEngine.UIElements;
 
