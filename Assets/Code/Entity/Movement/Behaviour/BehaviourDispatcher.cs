@@ -23,8 +23,10 @@ namespace Code.Entity.Movement.Behaviour
             if (data.Kind == BehaviourKind.Wander)
             {
                 var radius = data.C;
-                const int sqrNewTargetThreshold = 1;
+                //#TODO test it 
+                var sqrNewTargetThreshold = 0.1 * radius;
                 //if we close enough to target then we find new target in radius
+                //#TODO make RandomService and inject its value by seed
                 if ((data.Self - data.Target).sqrMagnitude <= sqrNewTargetThreshold) 
                     data.Target += Random.insideUnitCircle * radius;
                 return MovementMath.SteeringA(data.Self, data.Velocity, data.Target, maxSpeed, maxAcc);

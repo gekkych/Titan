@@ -43,23 +43,7 @@ namespace Code.Entity.Movement
             )
         {
             var desired = DesiredVelocityV(pos, target, maxSpeed);
-            return Trunclate(desired - vel, maxAcc);
-        }
-        
-        private static Vector2 Trunclate(Vector2 v, float maxMagnitude)
-        {
-            var sqrMagnitude = v.x * v.x + v.y * v.y;
-            var sqrMax = maxMagnitude * maxMagnitude;
-
-            if (sqrMagnitude <= sqrMax)
-                return v;
-            
-            var magnitude = MathF.Sqrt(sqrMagnitude);
-            if (magnitude == 0f)
-                return v;
-
-            var scale = maxMagnitude / magnitude;
-            return v*scale;
+            return Vector2.ClampMagnitude(desired - vel, maxAcc);
         }
     }
 }

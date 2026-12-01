@@ -24,9 +24,11 @@ namespace Code.Entity.Movement
         private void FixedUpdate()
         {
             var steeringForce = BehaviourDispatcher.Force(Data);
-            if (steeringForce == Vector2.zero) return;
             Velocity += steeringForce * Time.deltaTime;
             Position += Velocity * Time.deltaTime;
+            transform.position = Position;
+            Data.Self = Position;
+            Data.Velocity = Velocity;
         }
     }
 }

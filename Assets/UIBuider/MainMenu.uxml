@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; aspect-ratio: 1.777778; width: 100%; height: 100%; background-color: rgb(59, 66, 82); align-items: center; justify-content: space-evenly;">
+        <ui:Label text="MAIN MENU&#10;&#10;UNDER CONSTRACTION" name="MAINMENUTEXT" style="width: 40%; height: 25%; -unity-background-scale-mode: stretch-to-fill; background-position-y: center; background-position-x: center; font-size: 64px; align-items: stretch; justify-content: flex-start; align-self: center; -unity-text-align: upper-center; -unity-font-style: normal; -unity-font-definition: url(&quot;project://database/Packages/com.unity.collab-proxy/Editor/Assets/Fonts/Cascadia.ttf?fileID=12800000&amp;guid=9229ae5dbc38f488d921156ff75869e9&amp;type=3#Cascadia&quot;); color: rgb(235, 203, 139);"/>
+        <ui:Button text="START" name="START" style="width: 20%; align-items: flex-start; justify-content: flex-start; height: 10%; padding-top: 10px; font-size: 32px; color: rgb(136, 192, 208); background-color: rgb(46, 52, 64);"/>
+    </ui:VisualElement>
+</ui:UXML>

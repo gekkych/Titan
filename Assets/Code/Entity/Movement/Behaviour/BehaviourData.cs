@@ -29,7 +29,7 @@ namespace Code.Entity.Movement.Behaviour
         {
             return new BehaviourData
             {
-                Kind = BehaviourKind.Seek, 
+                Kind = BehaviourKind.Wander, 
                 Self = self,
                 Velocity = vel,
                 Target = self,

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b7e81353ec47c78a8043ec071fbb7d, type: 3}
+  m_Name: Enemys
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Entity.Enemy.EnemyPrefabs
+  Prefabs:
+  - Name: LABUBU
+    Prefab: {fileID: 7267526973408182672, guid: 2158088a3798858b9a2a91d485ffd882, type: 3}
