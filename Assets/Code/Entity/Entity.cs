@@ -13,5 +13,4 @@ namespace Code.Entity
             box = GetComponent<BoxCollider2D>();
         }
     }
-    
 }
