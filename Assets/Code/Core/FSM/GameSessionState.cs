@@ -5,6 +5,8 @@ using Code.Player;
 
 namespace Code.Core.FSM
 {
+    //I DON'T LIKE THAT ALL OF GAME_SESSION INITIALIZATION LIVES HERE
+    //SHOULD LOOK UP FOR DECENT PATTERNS
     public class GameSessionState : IGameState
     {
         private Service _service;

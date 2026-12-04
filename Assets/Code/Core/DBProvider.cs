@@ -1,0 +1,13 @@
+using UnityEngine;
+
+namespace Code.Core
+{
+    public class DBProvider : MonoBehaviour
+    {
+        //JUST SIMPLE MB CONTAINER FOR SOME SMALL STORAGES
+        //MOVE ENEMY/PLAYER DB TO HERE
+        //SOUNDS LIKE ANTIPATTERN BUT I'LL BE OKAY (I HOPE)
+        //LITERALLY ONLY GET/SET PROPERTIES NO LOGIC HERE
+        //I WONDER IF IT'S PROXY PATTERN. IF I DON'T FORGET I MAY GOOGLE IT LATER
+    }
+}
