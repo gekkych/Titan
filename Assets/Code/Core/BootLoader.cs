@@ -1,6 +1,7 @@
 using System;
 using Code.Core.Controls;
 using Code.Core.FSM;
+using Code.Core.RandomService;
 using Code.Entity.Enemy;
 using Code.Player;
 using DebugUtils;
@@ -28,6 +29,9 @@ namespace Code.Core
             CreateSubsystem<InputModeController>("InputModeController", 
                 l => l.Initialize(action));
 
+            CreateSubsystem<RandomProvider>("Random",
+                data => data.Initialize());
+            
             CreateSubsystem<PlayerDBData>("PlayerDB", 
                 data => data.Init(playerDB));
 

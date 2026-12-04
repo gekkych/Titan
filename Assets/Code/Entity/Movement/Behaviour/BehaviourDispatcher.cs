@@ -7,8 +7,8 @@ namespace Code.Entity.Movement.Behaviour
         public static Vector2 Force(BehaviourData data)
         {
             //COUNT IT AS CONVENTION
-            var maxSpeed = data.A;
-            var maxAcc = data.B;
+            var maxSpeed = data.MaxSpeed;
+            var maxAcc = data.MaxAcc;
             //NOTHING BRANCH
             if (data.Kind == BehaviourKind.Nothing)
             {
@@ -19,16 +19,17 @@ namespace Code.Entity.Movement.Behaviour
             {
                 return MovementMath.SteeringA(data.Self, data.Velocity, data.Target, maxSpeed, maxAcc);
             }
-
+            //NO TARGET WANDER BRANCH
             if (data.Kind == BehaviourKind.Wander)
             {
-                var radius = data.C;
+                var radius = data.A;
                 //#TODO test it 
                 var sqrNewTargetThreshold = 0.1 * radius;
                 //if we close enough to target then we find new target in radius
-                //#TODO make RandomService and inject its value by seed
+                //#ARCHIVE_TODO make RandomService and inject its value by seed
+                //#DONE
                 if ((data.Self - data.Target).sqrMagnitude <= sqrNewTargetThreshold) 
-                    data.Target += Random.insideUnitCircle * radius;
+                    data.Target += data.Random.InsideUnitCircle() * radius;
                 return MovementMath.SteeringA(data.Self, data.Velocity, data.Target, maxSpeed, maxAcc);
             }
 

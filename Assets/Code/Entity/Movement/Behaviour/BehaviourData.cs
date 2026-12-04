@@ -1,3 +1,4 @@
+using Code.Core.RandomService;
 using UnityEngine;
 
 namespace Code.Entity.Movement.Behaviour
@@ -5,10 +6,12 @@ namespace Code.Entity.Movement.Behaviour
     public class BehaviourData
     {
         public BehaviourKind Kind;
+        public RandomStream Random;
         public Vector2 Self;
         public Vector2 Velocity;
         public Vector2 Target;
-        public float A, B, C, D;
+        public float MaxSpeed, MaxAcc;
+        public float A, B;
 
         public static BehaviourData Nothing => new BehaviourData { Kind = BehaviourKind.Nothing };
         
@@ -20,22 +23,23 @@ namespace Code.Entity.Movement.Behaviour
                 Self = self,
                 Velocity = vel,
                 Target = target,
-                A = maxSpeed,
-                B = maxAcc
+                MaxSpeed = maxSpeed,
+                MaxAcc = maxAcc
             };
         }
         
-        public static BehaviourData Wander(Vector2 self, Vector2 vel, float maxSpeed, float maxAcc, float radius)
+        public static BehaviourData Wander(RandomStream random, Vector2 self, Vector2 vel, float maxSpeed, float maxAcc, float radius)
         {
             return new BehaviourData
             {
                 Kind = BehaviourKind.Wander, 
+                Random = random,
                 Self = self,
                 Velocity = vel,
                 Target = self,
-                A = maxSpeed,
-                B = maxAcc,
-                C = radius
+                MaxSpeed = maxSpeed,
+                MaxAcc = maxAcc,
+                A = radius
             };
         }
         

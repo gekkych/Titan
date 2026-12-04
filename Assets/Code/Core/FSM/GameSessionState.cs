@@ -1,4 +1,5 @@
 using System.Linq;
+using Code.Core.RandomService;
 using Code.GameSession;
 using Code.Player;
 
@@ -15,6 +16,7 @@ namespace Code.Core.FSM
         public void Enter()
         {
             GameSessionContext ctx = new(_service);
+            _service.Get<RandomProvider>().StartSession();
             var playerPlaceholder = _service.Get<PlayerDBData>().DB.players.First();
             var bus = new EventBus();
             ctx.Register(bus);
@@ -26,7 +28,7 @@ namespace Code.Core.FSM
 
         public void Exit()
         {
-
+            _service.Get<RandomProvider>().EndSession();
         }
     }
 }

@@ -1,75 +1,78 @@
 using System.Collections.Generic;
 using System.Linq;
 using Code.Core;
+using Code.Core.RandomService;
 using Code.GameSession;
 using Code.GameSession.Events;
 using Code.Player;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+//#TODO REDO ALL OF THIS. MAKE FLAT MAP AND STRUCTURE ABSTRACTION
 public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
 {
+    private GameSessionContext _ctx;
+    private RandomProvider _randomProvider;
+    
     private Transform _player;
     
     public Tilemap waterMap, groundMap;
     public TileBase waterTile;
     public RuleTile groundTile;
-
-    public int seed = 12345;
+    
     public int chunkSize = 16;
     public int loadRadius = 2;
     public int unloadRadius = 3;
     public float scale = 0.08f;
     [Range(0f, 1f)] public float landThreshold = 0.5f;
-    
-    readonly HashSet<Vector2Int> loaded = new();
-    Vector2Int lastSeenChunk = new(int.MinValue, int.MinValue);
-    private float offX, offY;
 
-    private void Awake()
-    {
-        var rng = new System.Random(seed);
-        offX = 100_000 + rng.Next(0, 10_000);
-        offY = 100_000 + rng.Next(0, 10_000);
-    }
+    private readonly HashSet<Vector2Int> _loaded = new();
+    private Vector2Int _lastSeenChunk = new(int.MinValue, int.MinValue);
+    private float _offX, _offY;
 
     public void Initialize(GameSessionContext gsc)
     {
+        _ctx = gsc;
+        _randomProvider = gsc.Get<RandomProvider>();
+        InitializeRandom();
         _player = gsc.Get<PlayerService>().Transform;
         gsc.Get<EventBus>().Subscribe<PlayerTransformChanged>(UpdatePlayer);
     }
-
-    private void UpdatePlayer(PlayerTransformChanged e)
+    
+    private void InitializeRandom()
     {
-        _player = e.NewTransform;
-        UnityEngine.Debug.Log("Player: " + _player.position);
+        var rng = _randomProvider.Current;
+        _offX = 100_000 + rng.RangeInt(0, 10_000);
+        _offY = 100_000 + rng.RangeInt(0, 10_000);
     }
+
+    private void UpdatePlayer(PlayerTransformChanged e) => _player = e.NewTransform;
 
     private void Update()
     {
         if (!_player) return;
-        Vector3Int cell = groundMap.WorldToCell(_player.position);
+        var cell = groundMap.WorldToCell(_player.position);
         var c = new Vector2Int(
             Mathf.FloorToInt((float)cell.x / chunkSize),
             Mathf.FloorToInt((float)cell.y / chunkSize));
-        if (c == lastSeenChunk) return;
-        lastSeenChunk = c;
+        if (c == _lastSeenChunk) return;
+        _lastSeenChunk = c;
         
         for (int dx = -loadRadius; dx <= loadRadius; dx++)
         for (int dy = -loadRadius; dy <= loadRadius; dy++)
         {
             var coord = new Vector2Int(c.x + dx, c.y + dy);
-            if (loaded.Add(coord)) GenerateChunk(coord);
+            if (_loaded.Add(coord)) GenerateChunk(coord);
         }
         
-        var toUnload = loaded.
+        var toUnload = _loaded.
             Where(coord => 
                 Mathf.Max(Mathf.Abs(coord.x - c.x), Mathf.Abs(coord.y - c.y)) > unloadRadius).
             ToList();
         foreach (var coord in toUnload)
         {
             UnloadChunk(coord);
-            loaded.Remove(coord);
+            _loaded.Remove(coord);
         }
     }
 
@@ -83,7 +86,7 @@ public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
             var pos =  new Vector3Int(wx, wy, 0);
             
             waterMap.SetTile(pos, waterTile);
-            float n = Mathf.PerlinNoise(wx * scale + offX, wy * scale + offY);
+            float n = Mathf.PerlinNoise(wx * scale + _offX, wy * scale + _offY);
             if (n > landThreshold) groundMap.SetTile(pos, groundTile);
         }
     }
