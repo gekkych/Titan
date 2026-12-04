@@ -1,11 +1,80 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
 namespace Code.Entity.Spawner
 {
-    public class EntityPool
+    internal class EntityPool : IDisposable
     {
-        //In general not public
-        //But maybe can accept some Events like BigWaveApproaching to increase pool before it
-        //Just some plans
+        private readonly Func<string, GameObject> _prefabs;
+        private readonly int _growBy;
+        private readonly Dictionary<string, Stack<GameObject>> _free = new();
+        private readonly Dictionary<GameObject, string> _typeOf = new();
+        private Transform _root;
+
+        public EntityPool(Func<string, GameObject> prefabs, int growBy = 40)
+        {
+            _prefabs = prefabs;
+            _growBy = Mathf.Max(1, growBy);
+        }
+
+        private Transform Root
+        {
+            get
+            {
+                if (!_root) _root = new GameObject("Pools").transform;
+                return _root;
+            }
+        }
+
+        public GameObject Get(string type)
+        {
+            if (!_free.TryGetValue(type, out var stack))
+            {
+                stack = new Stack<GameObject>();
+                _free[type] = stack;
+            }
+
+            while (stack.Count > 0)
+            {
+                var go = stack.Pop();
+                if (go) return go;
+            }
+
+            for (int i = 0; i < _growBy - 1; ++i)
+            {
+                stack.Push(Create(type));
+            }
+
+            return Create(type);
+        }
+
+        public void Release(GameObject go)
+        {
+            if (!go) return;
+            if (!_typeOf.TryGetValue(go, out var type))
+            {
+                UnityEngine.Object.Destroy(go);
+                return;
+            }
+            go.SetActive(false);
+            go.transform.SetParent(Root, false);
+            _free[type].Push(go);
+        }
+
+        private GameObject Create(string type)
+        {
+            var go = UnityEngine.Object.Instantiate(_prefabs(type), Root);
+            go.SetActive(false);
+            _typeOf[go] = type;
+            return go;
+        }
         
-        //Contains inactive units. Can activate them or deactivate active one
+        public void Dispose()
+        {
+            if (_root) UnityEngine.Object.Destroy(_root.gameObject);
+            _free.Clear();
+            _typeOf.Clear();
+        }
     }
 }
