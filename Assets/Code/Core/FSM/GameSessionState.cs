@@ -24,7 +24,7 @@ namespace Code.Core.FSM
             _service.Get<RandomProvider>().StartSession();
             var targetProvider = new TargetProvider();
             ctx.Register(targetProvider);
-            var playerPlaceholder = _service.Get<PlayerDBData>().DB.players.First();
+            var playerPlaceholder = _service.Get<DBProvider>().Players.players.First();
             var bus = new EventBus();
             ctx.Register(bus);
             

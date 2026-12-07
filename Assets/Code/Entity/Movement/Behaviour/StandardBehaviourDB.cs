@@ -3,13 +3,9 @@ using UnityEngine;
 
 namespace Code.Entity.Movement.Behaviour
 {
+    [CreateAssetMenu(menuName = "Enemy/BehaviourDB")]
     public class StandardBehaviourDB : ScriptableObject
     {
-        [SerializeField] private List<StandardBehaviourEntry> DB;
-
-        public BehaviourConfig Get(string type)
-        {
-            return DB.Find(entry => entry.name == type)._config;
-        }
+        [SerializeField] public List<StandardBehaviourEntry> DB;
     }
 }

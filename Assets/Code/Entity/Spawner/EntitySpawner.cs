@@ -26,10 +26,12 @@ namespace Code.Entity.Spawner
         //HOPE IT WILL BE PAYING ITSELF OFF
         private Func<string, BehaviourConfig> _behaviour;
         private readonly EntityPool _pool;
+        public int FreeCount => _pool.Count;
         
-        public EnemySpawner(Func<string, GameObject> prefabs)
+        public EnemySpawner(Func<string, GameObject> prefabs, Func<string, BehaviourConfig> behaviour)
         {
             _pool = new EntityPool(prefabs);
+            _behaviour = behaviour;
         }
 
         private GameObject Spawn(string type, BehaviourConfig data = null)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Code.Entity.Spawner
@@ -11,6 +12,8 @@ namespace Code.Entity.Spawner
         private readonly Dictionary<string, Stack<GameObject>> _free = new();
         private readonly Dictionary<GameObject, string> _typeOf = new();
         private Transform _root;
+
+        public int Count => _free.Values.Sum(a => a.Count);
 
         public EntityPool(Func<string, GameObject> prefabs, int growBy = 40)
         {

@@ -1,5 +1,4 @@
 using System;
-using Code.Entity.Movement.Behaviour;
 using UnityEngine;
 
 namespace Code.Core.Utils
@@ -9,7 +8,5 @@ namespace Code.Core.Utils
     {
         public string Name;
         public GameObject Prefab;
-        public BehaviourConfig BehaviourConfig;
-
     }
 }

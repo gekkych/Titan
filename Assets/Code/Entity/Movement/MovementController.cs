@@ -1,3 +1,4 @@
+using System;
 using Code.Core.RandomService;
 using Code.Entity.Movement.Behaviour;
 using Code.Entity.Targets;
@@ -19,6 +20,7 @@ namespace Code.Entity.Movement
         public Vector2 Position     { get; private set; }
         public Vector2 Velocity     { get; private set; }
         public Vector2 Acceleration { get; private set; }
+        public Vector2 Target       { get; private set; }
 
         private BehaviourConfig Behaviour { get; set; }
 
@@ -29,6 +31,14 @@ namespace Code.Entity.Movement
             Position   = transform.position;
             Velocity     = Vector2.zero;
             Acceleration = Vector2.zero;
+            Target       = Vector2.zero;
+        }
+
+        private void OnEnable()
+        {
+            Position = transform.position;
+            Velocity = Vector2.zero;
+            Target = Position;
         }
 
         public void Initialize(GameSessionContext ctx)
@@ -39,17 +49,41 @@ namespace Code.Entity.Movement
             _wasInit = true;
         }
 
+        public void Nudge(Vector2 delta) => Position += delta;
+        
         private void FixedUpdate()
         {
             if (!_wasInit) return;
-            var steeringForce = !Behaviour ? 
-                BehaviourDispatcher.Force(BehaviourData.Nothing) : 
-                BehaviourDispatcher.Force(BehaviourData.FromConfig(
+            var target = _targetProvider.GetByType(Behaviour.type);
+            Vector2 pos;
+           
+            if (target)
+            {
+                pos = target.position;
+            }
+            else
+            {
+                pos = Position;
+            }
+
+            BehaviourData data;
+            if (Behaviour)
+            {
+                data = BehaviourData.FromConfig(
                     transform.position,
                     Velocity,
-                    _targetProvider.GetByType(Behaviour.type).position,
+                    pos,
                     _randomProvider.Current,
-                    Behaviour));
+                    Behaviour);
+            }
+            else
+            {
+                data = BehaviourData.Nothing;
+            }
+            
+            var steeringForce = BehaviourDispatcher.Force(data);
+            Target = data.Target;
+            
             Velocity += steeringForce * Time.deltaTime;
             Position += Velocity * Time.deltaTime;
             transform.position = Position;

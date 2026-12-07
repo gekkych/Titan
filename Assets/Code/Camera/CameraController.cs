@@ -1,7 +1,6 @@
 using Code.Core;
 using Code.Entity.Targets;
 using Code.GameSession;
-using Code.Player;
 using Unity.Cinemachine;
 using UnityEngine;
 

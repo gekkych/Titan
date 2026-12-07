@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Code.Core;
 using Code.Entity.Enemy;
 using Code.Entity.Spawner;
@@ -17,11 +18,18 @@ namespace Code.Entity
 
         private Dictionary<long, EnemyRoot> _enemies = new();
 
+        public IEnumerable<EnemyRoot> All
+        {
+            get { return _enemies.Values.Where(e => e != null && e.Ready); }
+        }
+        public int InUseCount => All.Count();
+        public int NotUseCount => _spawner.FreeCount;
+
         public void Initialize(GameSessionContext l)
         {
             _ctx = l;
-            var enemies = _ctx.Get<EnemyDBData>();
-            _spawner = new EnemySpawner(enemies.GetByName);
+            var provider = _ctx.Get<DBProvider>();
+            _spawner = new EnemySpawner(provider.GetEnemyByName, provider.GetBehaviourByName);
             _wasInit = true;
         }
 
@@ -32,12 +40,12 @@ namespace Code.Entity
             entry.Inititalize(_ctx);
             entry.ID = ++_next;
             _enemies[entry.ID] = entry;
+            enemy.SetActive(true);
         }
         
         public void Release(long id)
         {
-            if (!_enemies.TryGetValue(id, out var root)) return;
-            _enemies[id] = null;
+            if (!_enemies.Remove(id, out var root)) return;
             _spawner.Release(root.GO);
         }
 
@@ -52,5 +60,13 @@ namespace Code.Entity
             var id = root.ID;
             Release(id);
         }
+
+        public void GetNear(Vector2 center, float radius, List<EnemyRoot> resultBuffer)
+        {
+            resultBuffer.Clear();
+            var rSqr = radius * radius;
+            resultBuffer.AddRange(_enemies.Values.Where(e => e.Ready && (e.Controller.Position - center).sqrMagnitude <= rSqr));
+        }
+        
     }
 }

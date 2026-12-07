@@ -44,7 +44,7 @@ namespace Code.Entity.Movement.Behaviour
             };
         }
         
-        public static BehaviourData Wander(RandomStream random, Vector2 self, Vector2 vel, float maxSpeed, float maxAcc, float radius)
+        public static BehaviourData Wander(RandomStream random, Vector2 self, Vector2 vel, float maxSpeed, float maxAcc, float radius, float minRadius)
         {
             return new BehaviourData
             {
@@ -55,7 +55,8 @@ namespace Code.Entity.Movement.Behaviour
                 Target = self,
                 MaxSpeed = maxSpeed,
                 MaxAcc = maxAcc,
-                A = radius
+                A = radius,
+                B = minRadius
             };
         }
         

@@ -1,4 +1,3 @@
-using System;
 using Code.GameSession;
 using UnityEngine;
 
@@ -15,8 +14,9 @@ namespace Code.Entity.Targets
         {
             return type switch
             {
+                Target.NULL   => null,
                 Target.Player => Player,
-                _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+                _ => null
             };
         }
     }

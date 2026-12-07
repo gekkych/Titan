@@ -13,6 +13,7 @@ namespace DebugUtils
         private InputModeController _input;
 
         private SpawnEnemyDebug _spawnerDebug;
+        private PoolDebugInfo _poolDebugInfo;
 
         public void Initialize(Service s)
         {
@@ -20,19 +21,24 @@ namespace DebugUtils
             _fsm = _s.Get<GameFSM>();
             _input = _s.Get<InputModeController>();
             
-            var a = gameObject.AddComponent<SpawnEnemyDebug>();
-            a.Init(_s, _input);
-            _spawnerDebug = a;
+            _spawnerDebug = gameObject.AddComponent<SpawnEnemyDebug>();
+            _spawnerDebug.Init(_s, _input);
+
+            _poolDebugInfo = gameObject.AddComponent<PoolDebugInfo>();
+            _poolDebugInfo.Init(_input);
         }
 
         public void StartGameSession(GameSessionContext ctx)
         {
             _spawnerDebug.StartGame(ctx);
+            _poolDebugInfo.StartGame(ctx);
+            
         }
 
         public void EndGameSession()
         {
             _spawnerDebug.EndGame();
+            _poolDebugInfo.EndGame();
         }
 
         private void OnGUI()

@@ -33,12 +33,8 @@ namespace Code.Core
 
             CreateSubsystem<RandomProvider>("Random",
                 data => data.Initialize());
-            
-            CreateSubsystem<PlayerDBData>("PlayerDB", 
-                data => data.Init(playerDB));
 
-            CreateSubsystem<EnemyDBData>("EnemyDB",
-                data => data.Init(enemyDB));
+            CreateSubsystem<DBProvider>("DB", data => data.Initialize(playerDB, enemyDB, behaviourDB));
             
             var fsm = CreateSubsystem<GameFSM>("FSM");
             

@@ -1,3 +1,4 @@
+using System.Data;
 using UnityEngine;
 
 namespace Code.Entity.Movement.Behaviour
@@ -22,14 +23,12 @@ namespace Code.Entity.Movement.Behaviour
             //NO TARGET WANDER BRANCH
             if (data.Kind == BehaviourKind.Wander)
             {
-                var radius = data.A;
+                var max = data.A;
+                var min = data.B;
                 //#TODO test it 
-                var sqrNewTargetThreshold = 0.1 * radius;
-                //if we close enough to target then we find new target in radius
-                //#ARCHIVE_TODO make RandomService and inject its value by seed
-                //#DONE
+                var sqrNewTargetThreshold = 0.1;
                 if ((data.Self - data.Target).sqrMagnitude <= sqrNewTargetThreshold) 
-                    data.Target += data.Random.InsideUnitCircle() * radius;
+                    data.Target += data.Random.InsideUnitCircle().normalized * Mathf.Sqrt(data.Random.RangeFloat(min*min, max*max));
                 return MovementMath.SteeringA(data.Self, data.Velocity, data.Target, maxSpeed, maxAcc);
             }
 

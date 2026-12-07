@@ -405,6 +405,7 @@ MonoBehaviour:
   action: {fileID: -944628639613478452, guid: 7fc0162f005440888a598e6e7800c543, type: 3}
   playerDB: {fileID: 11400000, guid: 50c03b3bd2d9ceae0a3722576356896c, type: 2}
   enemyDB: {fileID: 11400000, guid: e4e8c688b4030d965bd96756380a8e74, type: 2}
+  behaviourDB: {fileID: 11400000, guid: 1b2e7b583e619759489d22ae5ab51244, type: 2}
 --- !u!4 &1763635562
 Transform:
   m_ObjectHideFlags: 0
