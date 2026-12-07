@@ -44,6 +44,8 @@ GameObject:
   - component: {fileID: 1718736152256094671}
   - component: {fileID: 6387143876177772134}
   - component: {fileID: 3377079864498032283}
+  - component: {fileID: 1905252561281394675}
+  - component: {fileID: 6521701718311661637}
   m_Layer: 0
   m_Name: Labubu
   m_TagString: Untagged
@@ -213,3 +215,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Entity.YSort
   Foot: {fileID: 3331830870308086544}
   Sprite: {fileID: 1718736152256094671}
+--- !u!114 &1905252561281394675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7267526973408182672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11b4002cd8f46aa890220a7753b72b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Entity.Enemy.EnemyRoot
+  Ready: 0
+--- !u!114 &6521701718311661637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7267526973408182672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7749b5b51fca4bd5af02252175777fdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Entity.Movement.MovementController
+  MaxVelocity: 5

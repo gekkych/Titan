@@ -4,7 +4,7 @@ namespace Code.Entity.Enemy.Physics
 {
     public class OverlapResolver : MonoBehaviour
     {
-        [SerializeField] private EntityManager entityManager;
+        [SerializeField] private EnemyManager entityManager;
         [Range(0,1)] [SerializeField] private float overlap;
         [SerializeField] private float force;
         [SerializeField] private LayerMask layerMask;

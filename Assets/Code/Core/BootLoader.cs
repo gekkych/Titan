@@ -3,6 +3,7 @@ using Code.Core.Controls;
 using Code.Core.FSM;
 using Code.Core.RandomService;
 using Code.Entity.Enemy;
+using Code.Entity.Movement.Behaviour;
 using Code.Player;
 using DebugUtils;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace Code.Core
         [SerializeField] private InputActionAsset action;
         [SerializeField] private PlayerDB playerDB;
         [SerializeField] private EnemyPrefabs enemyDB;
+        [SerializeField] private StandardBehaviourDB behaviourDB;
         
         private Service _service;
         private GameFSM _gameFsm;

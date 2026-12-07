@@ -7,6 +7,6 @@ namespace Code.Entity.Enemy
     [CreateAssetMenu(menuName = "Enemy/DB")]
     public class EnemyPrefabs : ScriptableObject
     {
-        [SerializeField] public List<GameObjectEntry> Prefabs;
+        [SerializeField] public List<EntityEntry> Prefabs;
     }
 }

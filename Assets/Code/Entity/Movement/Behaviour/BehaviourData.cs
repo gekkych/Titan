@@ -14,6 +14,22 @@ namespace Code.Entity.Movement.Behaviour
         public float A, B;
 
         public static BehaviourData Nothing => new BehaviourData { Kind = BehaviourKind.Nothing };
+
+        public static BehaviourData FromConfig(Vector2 self, Vector2 vel, Vector2 target, RandomStream randomStream, BehaviourConfig config)
+        {
+            return new BehaviourData
+            {
+                Kind = config.kind,
+                Random = randomStream,
+                Self = self,
+                Velocity = vel,
+                Target = target,
+                MaxSpeed = config.maxVelocity,
+                MaxAcc = config.maxAcceleration,
+                A = config.A,
+                B = config.B
+            };
+        }
         
         public static BehaviourData Seek(Vector2 self, Vector2 vel, Vector2 target, float maxSpeed, float maxAcc)
         {

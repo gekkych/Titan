@@ -2,6 +2,8 @@ using System.Linq;
 using Code.Core;
 using Code.Core.Controls;
 using Code.Core.FSM;
+using Code.Entity;
+using Code.GameSession;
 using Code.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +14,8 @@ namespace DebugUtils
     {
         private bool _started;
         private Service _s;
+        private GameSessionContext _ctx;
+        private bool _gameSession;
         private InputModeController _input;
         private InputActionMap _inputMap;
 
@@ -24,16 +28,22 @@ namespace DebugUtils
             _inputMap.FindAction("SpawnEnemy").started += Spawn;
         }
 
-        private void Spawn(InputAction.CallbackContext ctx)
+        public void StartGame(GameSessionContext ctx)
         {
-            if (_s.Get<GameFSM>().Current is GameSessionState state)
-            {
-                var gameContext = state.Context;
-                if (gameContext == null) return;
-                var targetPos = gameContext.Get<PlayerService>().Transform.position + 5 * Vector3.up;
-                var toSpawn = gameContext.Get<EnemyDBData>().DB.Prefabs.First().Prefab;
-                Instantiate(toSpawn, targetPos, Quaternion.identity);
-            }
+            _ctx = ctx;
+            _gameSession = true;
+        }
+
+        public void EndGame()
+        {
+            _gameSession = false;
+        }
+
+        private void Spawn(InputAction.CallbackContext inputContext)
+        {
+            if (!_gameSession) return;
+            var targetPos = _ctx.Get<PlayerService>().Transform.position + 5 * Vector3.up;
+            _ctx.Get<EnemyManager>().Spawn("LABUBU", targetPos.x, targetPos.y);
         }
 
         private void OnDisable()

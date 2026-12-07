@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Code.Core;
 using Code.Core.RandomService;
+using Code.Entity.Targets;
 using Code.GameSession;
-using Code.GameSession.Events;
 using Code.Player;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -13,8 +13,7 @@ public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
 {
     private GameSessionContext _ctx;
     private RandomProvider _randomProvider;
-    
-    private Transform _player;
+    private TargetProvider _targetProvider;
     
     public Tilemap waterMap, groundMap;
     public TileBase waterTile;
@@ -35,8 +34,7 @@ public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
         _ctx = gsc;
         _randomProvider = gsc.Get<RandomProvider>();
         InitializeRandom();
-        _player = gsc.Get<PlayerService>().Transform;
-        gsc.Get<EventBus>().Subscribe<PlayerTransformChanged>(UpdatePlayer);
+        _targetProvider = gsc.Get<TargetProvider>();
     }
     
     private void InitializeRandom()
@@ -46,12 +44,10 @@ public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
         _offY = 100_000 + rng.RangeInt(0, 10_000);
     }
 
-    private void UpdatePlayer(PlayerTransformChanged e) => _player = e.NewTransform;
-
     private void Update()
     {
-        if (!_player) return;
-        var cell = groundMap.WorldToCell(_player.position);
+        if (!_targetProvider.Player) return;
+        var cell = groundMap.WorldToCell(_targetProvider.Player.position);
         var c = new Vector2Int(
             Mathf.FloorToInt((float)cell.x / chunkSize),
             Mathf.FloorToInt((float)cell.y / chunkSize));

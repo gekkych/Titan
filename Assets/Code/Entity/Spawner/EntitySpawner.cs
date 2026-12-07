@@ -1,6 +1,11 @@
+using System;
+using Code.Entity.Movement;
+using Code.Entity.Movement.Behaviour;
+using UnityEngine;
+
 namespace Code.Entity.Spawner
 {
-    public class EntitySpawner
+    public class EnemySpawner
     {
         //public Service API
         //SPAWN ENTITY AT;
@@ -19,5 +24,31 @@ namespace Code.Entity.Spawner
         //#TODO I WANT TO SEE FREAKING MOVING CREEP SO I'm to be faster in implementation solo enemy spawn and behaviour injection
         //I DON'T REALLY LIKE HOW MANY TASK I HAVE TO SEE JUST ONE NEUTRAL CREEP
         //HOPE IT WILL BE PAYING ITSELF OFF
+        private Func<string, BehaviourConfig> _behaviour;
+        private readonly EntityPool _pool;
+        
+        public EnemySpawner(Func<string, GameObject> prefabs)
+        {
+            _pool = new EntityPool(prefabs);
+        }
+
+        private GameObject Spawn(string type, BehaviourConfig data = null)
+        {
+            var enemy = _pool.Get(type);
+            enemy.GetComponent<MovementController>().SetBehaviour(data ?? _behaviour(type));
+            return enemy;
+        }
+
+        public GameObject SpawnAt(string type, float x, float y, float z = 0, BehaviourConfig data = null)
+        {
+            var go = Spawn(type);
+            go.transform.position = new Vector3(x, y, z);
+            return go;
+        }
+
+        public void Release(GameObject go)
+        {
+            _pool.Release(go);
+        }
     }
 }

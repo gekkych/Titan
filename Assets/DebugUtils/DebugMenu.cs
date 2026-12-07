@@ -1,6 +1,7 @@
 using Code.Core;
 using Code.Core.Controls;
 using Code.Core.FSM;
+using Code.GameSession;
 using UnityEngine;
 
 namespace DebugUtils
@@ -11,6 +12,8 @@ namespace DebugUtils
         private GameFSM _fsm;
         private InputModeController _input;
 
+        private SpawnEnemyDebug _spawnerDebug;
+
         public void Initialize(Service s)
         {
             _s = s;
@@ -19,6 +22,17 @@ namespace DebugUtils
             
             var a = gameObject.AddComponent<SpawnEnemyDebug>();
             a.Init(_s, _input);
+            _spawnerDebug = a;
+        }
+
+        public void StartGameSession(GameSessionContext ctx)
+        {
+            _spawnerDebug.StartGame(ctx);
+        }
+
+        public void EndGameSession()
+        {
+            _spawnerDebug.EndGame();
         }
 
         private void OnGUI()

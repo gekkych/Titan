@@ -1,7 +1,10 @@
 using System.Linq;
 using Code.Core.RandomService;
+using Code.Entity;
+using Code.Entity.Targets;
 using Code.GameSession;
 using Code.Player;
+using DebugUtils;
 
 namespace Code.Core.FSM
 {
@@ -9,7 +12,7 @@ namespace Code.Core.FSM
     //SHOULD LOOK UP FOR DECENT PATTERNS
     public class GameSessionState : IGameState
     {
-        private Service _service;
+        private readonly Service _service;
         public GameSessionContext Context { get; private set; }
         public GameSessionState(Service s)
         {
@@ -19,10 +22,23 @@ namespace Code.Core.FSM
         {
             GameSessionContext ctx = new(_service);
             _service.Get<RandomProvider>().StartSession();
+            var targetProvider = new TargetProvider();
+            ctx.Register(targetProvider);
             var playerPlaceholder = _service.Get<PlayerDBData>().DB.players.First();
             var bus = new EventBus();
             ctx.Register(bus);
-            ctx.Register(new PlayerService(bus){ SelectedPlayer = playerPlaceholder });
+            
+            var enemyManager = new EnemyManager();
+            enemyManager.Initialize(ctx);
+            ctx.Register(enemyManager);
+
+            ctx.Register(new PlayerService(bus)
+            {
+                SelectedPlayer = playerPlaceholder,
+                TargetProvider = targetProvider
+            });
+            
+            _service.Get<DebugMenu>().StartGameSession(ctx);
             
             Context = ctx;
             _service.Get<SceneLoader>().LoadScene("GameSession", ctx);
@@ -31,6 +47,7 @@ namespace Code.Core.FSM
         public void Exit()
         {
             _service.Get<RandomProvider>().EndSession();
+            _service.Get<DebugMenu>().EndGameSession();
         }
     }
 }

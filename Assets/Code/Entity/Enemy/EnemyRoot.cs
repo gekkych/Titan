@@ -1,0 +1,23 @@
+using Code.Entity.Movement;
+using Code.GameSession;
+using UnityEngine;
+
+namespace Code.Entity.Enemy
+{
+    public class EnemyRoot : MonoBehaviour
+    {
+        public long ID { get; set; }
+        public GameObject GO => gameObject;
+        public MovementController Controller { get; private set; }
+        private GameSessionContext _ctx;
+        public bool Ready;
+
+        public void Inititalize(GameSessionContext ctx)
+        {
+            _ctx = ctx;
+            Controller = GetComponent<MovementController>();
+            Controller.Initialize(_ctx);
+            Ready = true;
+        }
+    }
+}

@@ -1,5 +1,5 @@
+using Code.Entity.Targets;
 using Code.GameSession;
-using Code.GameSession.Events;
 using UnityEngine;
 
 namespace Code.Player
@@ -8,6 +8,7 @@ namespace Code.Player
     {
         private EventBus _eventBus;
         public PlayerDef SelectedPlayer { get; init; }
+        public TargetProvider TargetProvider { get; init; }
         private Transform _transform;
         
         public PlayerService(EventBus eventBus) => _eventBus = eventBus;
@@ -19,7 +20,7 @@ namespace Code.Player
             {
                 if (_transform == value) return;
                 _transform = value;
-                _eventBus.Emit(new PlayerTransformChanged{NewTransform = _transform});
+                TargetProvider.Player = _transform;
             }
         }
 
