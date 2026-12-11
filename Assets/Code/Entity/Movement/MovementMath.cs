@@ -45,5 +45,21 @@ namespace Code.Entity.Movement
             var desired = DesiredVelocityV(pos, target, maxSpeed);
             return Vector2.ClampMagnitude(desired - vel, maxAcc);
         }
+        
+        public static Vector2 ArriveA(
+            Vector2 pos,
+            Vector2 vel,
+            Vector2 target,
+            float maxSpeed,
+            float maxAcc,
+            float slowRadius
+        )
+        {
+            var to = target - pos;
+            float dist = to.magnitude;
+            if (dist < 1e-4f) return Vector2.ClampMagnitude(-vel, maxAcc);
+            float speed = dist < slowRadius ? maxSpeed * dist / slowRadius : maxSpeed;
+            return Vector2.ClampMagnitude(to / dist * speed - vel, maxAcc);
+        }
     }
 }

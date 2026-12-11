@@ -9,6 +9,15 @@
       },
       "hash": "1c895238f1518138ff378a259b6b3f7067b4834f"
     },
+    "com.doneref.unity-zed-ide": {
+      "version": "https://github.com/Doneref-Studios/Unity-Zed-IDE.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ide.visualstudio": "2.0.20"
+      },
+      "hash": "1aba4e320e7f38434dfafdf6b355a4eeda227b73"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.5",
       "depth": 0,

@@ -4,6 +4,7 @@ namespace Code.Entity.Movement.Behaviour
     {
         Nothing,
         Seek,
-        Wander
+        Wander,
+        Encircle,
     }
 }

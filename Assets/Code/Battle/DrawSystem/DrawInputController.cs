@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Code.Core; 
 using Code.Core.Controls;
@@ -12,27 +11,24 @@ namespace Code.Battle.DrawSystem
     {
         private GameSessionContext _ctx;
         private InputModeController _input;
-        
-        private UnityEngine.Camera cam;
+        private DrawingSystem _draw;
         
         private InputAction _leftButton;
         private InputAction _mousePos;
         private InputAction _exit;
         
         private bool _wasInit;
-        private bool _drawing;
 
         private List<Vector2> _points = new();
         private float _nextPointTimer = 0f;
         private readonly float _updateTime = 0.05f;
-        private Texture2D _debugTex;
         
         public void Initialize(GameSessionContext l)
         {
-            cam = UnityEngine.Camera.main;
             
             _ctx = l;
             _input = _ctx.Get<InputModeController>();
+            _draw = _ctx.Get<DrawingSystem>();
             
             _mousePos = _input.DrawingControls.FindAction("MousePos");
             
@@ -43,67 +39,33 @@ namespace Code.Battle.DrawSystem
             
             _exit = _input.DrawingControls.FindAction("Exit");
             _exit.performed += _ => _input.SetInputMode(InputModes.Gameplay);
-            InitTex();
-            
             _wasInit = true;
         }
 
-        private void InitTex()
-        {
-            _debugTex = new Texture2D(8, 8);
-            var color = Color.blueViolet;
-            var pixels = new Color[8 * 8];
-            for (int i = 0; i < pixels.Length; ++i)
-            {
-                pixels[i] = color;
-            }
-            _debugTex.SetPixels(pixels);
-            _debugTex.Apply();
-        }
 
         private void LeftButtonOnStart(InputAction.CallbackContext obj)
         {
             _nextPointTimer = 0f;
-            _points.Clear();
-            _drawing = true;
+            if (!_draw.Drawing) _draw.StartStroke();
         }
 
         private void LeftButtonOnEnd(InputAction.CallbackContext obj)
         {
             _nextPointTimer = 0f;
-            _points.Clear();
-            _drawing = false;
+            if (_draw.Drawing) _draw.EndStroke();
         }
 
         private void Update()
         {
             if (!_wasInit) return;
-            if (!_drawing) return;
+            if (!_draw.Drawing) return;
 
             _nextPointTimer += Time.deltaTime;
             if (_nextPointTimer >= _updateTime)
             {
-                _points.Add(_mousePos.ReadValue<Vector2>());
+                _draw.AddPoint(_mousePos.ReadValue<Vector2>());
                 _nextPointTimer = 0f;
             }
-        }
-
-        private void OnGUI()
-        {
-            if(!_drawing) return;
-
-            foreach (var p in _points)
-            {
-                GUI.DrawTexture(new Rect(new Vector2(p.x, Screen.height-p.y), new Vector2(8, 8)), _debugTex);
-            }
-        }
-
-        private Vector3 ScreenToWorld(Vector2 screen)
-        {
-            var z = -cam.transform.position.z;
-            var w = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, z));
-            w.z = 0f;
-            return w;
         }
     }
 }

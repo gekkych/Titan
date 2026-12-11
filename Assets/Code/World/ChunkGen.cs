@@ -46,7 +46,7 @@ public class ChunkGen : MonoBehaviour, ILocatorInit<GameSessionContext>
 
     private void Update()
     {
-        if (!_targetProvider.Player) return;
+        if (!_targetProvider?.Player) return;
         var cell = groundMap.WorldToCell(_targetProvider.Player.position);
         var c = new Vector2Int(
             Mathf.FloorToInt((float)cell.x / chunkSize),

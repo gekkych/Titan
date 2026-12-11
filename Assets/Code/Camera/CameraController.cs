@@ -18,7 +18,7 @@ namespace Code.Camera
         {
             if (size == 0) return;
             cam.Lens.OrthographicSize = size;
-            cam.Follow = _targetProvider.Player;
+            cam.Follow = _targetProvider?.Player;
         }
 
         public void Initialize(GameSessionContext l)

@@ -1,4 +1,5 @@
 using System.Linq;
+using Code.Battle.DrawSystem;
 using Code.Core.RandomService;
 using Code.Entity;
 using Code.Entity.Targets;
@@ -22,6 +23,8 @@ namespace Code.Core.FSM
         {
             GameSessionContext ctx = new(_service);
             _service.Get<RandomProvider>().StartSession();
+            var drawingSystem = new DrawingSystem();
+            ctx.Register(drawingSystem);
             var targetProvider = new TargetProvider();
             ctx.Register(targetProvider);
             var playerPlaceholder = _service.Get<DBProvider>().Players.players.First();

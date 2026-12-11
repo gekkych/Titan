@@ -14,9 +14,12 @@ namespace Code.Entity.Movement
 
         private TargetProvider _targetProvider;
         private RandomProvider _randomProvider;
+
+        private BehaviourDispatcher _dispatcher;
         
         [SerializeField] private float MaxVelocity = 5f;
         
+        public long ID              { get;         set; }
         public Vector2 Position     { get; private set; }
         public Vector2 Velocity     { get; private set; }
         public Vector2 Acceleration { get; private set; }
@@ -46,6 +49,7 @@ namespace Code.Entity.Movement
             _ctx = ctx;
             _targetProvider = _ctx.Get<TargetProvider>();
             _randomProvider = _ctx.Get<RandomProvider>();
+            _dispatcher = new BehaviourDispatcher(_ctx);
             _wasInit = true;
         }
 
@@ -54,7 +58,7 @@ namespace Code.Entity.Movement
         private void FixedUpdate()
         {
             if (!_wasInit) return;
-            var target = _targetProvider.GetByType(Behaviour.type);
+            var target = _targetProvider.GetByType(Behaviour?.type ?? Targets.Target.NULL);
             Vector2 pos;
            
             if (target)
@@ -70,6 +74,7 @@ namespace Code.Entity.Movement
             if (Behaviour)
             {
                 data = BehaviourData.FromConfig(
+                    ID,
                     transform.position,
                     Velocity,
                     pos,
@@ -81,10 +86,10 @@ namespace Code.Entity.Movement
                 data = BehaviourData.Nothing;
             }
             
-            var steeringForce = BehaviourDispatcher.Force(data);
+            var steeringForce = _dispatcher.Force(data);
             Target = data.Target;
             
-            Velocity += steeringForce * Time.deltaTime;
+            Velocity += steeringForce / (Behaviour?.reactionTime ?? 1) * Time.deltaTime;
             Position += Velocity * Time.deltaTime;
             transform.position = Position;
         }

@@ -17,6 +17,7 @@ namespace Code.Entity.Enemy
             _ctx = ctx;
             Controller = GetComponent<MovementController>();
             Controller.Initialize(_ctx);
+            Controller.ID = ID;
             Ready = true;
         }
     }
