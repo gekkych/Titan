@@ -9,4 +9,6 @@ namespace Code.Entity.Enemy
     {
         [SerializeField] public List<EntityEntry> Prefabs;
     }
+
+    
 }

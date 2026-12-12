@@ -4,6 +4,7 @@ using Code.Core.RandomService;
 using Code.Entity;
 using Code.Entity.Targets;
 using Code.GameSession;
+using Code.GameSession.SessionFSM;
 using Code.Player;
 using DebugUtils;
 
@@ -40,6 +41,9 @@ namespace Code.Core.FSM
                 SelectedPlayer = playerPlaceholder,
                 TargetProvider = targetProvider
             });
+
+            var sessionFSM = new SessionFSM() { Current = SessionState.Gameplay };
+            ctx.Register(sessionFSM);
             
             _service.Get<DebugMenu>().StartGameSession(ctx);
             

@@ -29,7 +29,10 @@ namespace Code.Entity
         {
             _ctx = l;
             var provider = _ctx.Get<DBProvider>();
-            _spawner = new EnemySpawner(provider.GetEnemyByName, provider.GetBehaviourByName);
+            _spawner = new EnemySpawner(
+                prefabs: provider.GetEnemyByName,
+                behaviour: provider.GetBehaviourByName,
+                maxHealth: provider.GetMaxHealthByType);
             _wasInit = true;
         }
 

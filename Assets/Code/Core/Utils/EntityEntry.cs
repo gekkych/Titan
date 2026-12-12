@@ -8,5 +8,6 @@ namespace Code.Core.Utils
     {
         public string Name;
         public GameObject Prefab;
+        public float MaxHp;
     }
 }
