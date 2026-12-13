@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Code.Core;
 using Code.Entity.Enemy;
 using Code.Entity.Spawner;
 using Code.GameSession;
+using Code.GameSession.Events.Enemy;
 using UnityEngine;
 
 namespace Code.Entity
@@ -11,6 +13,9 @@ namespace Code.Entity
     public class EnemyManager
     {
         private GameSessionContext _ctx;
+        private EventBus _bus;
+        private Action<EnemyDiedEvent> onDeath;
+        
         private EnemySpawner _spawner;
         private bool _wasInit;
         public bool Ready => _wasInit;
@@ -29,11 +34,16 @@ namespace Code.Entity
         {
             _ctx = l;
             var provider = _ctx.Get<DBProvider>();
+            _bus = _ctx.Get<EventBus>();
             _spawner = new EnemySpawner(
+                ctx: _ctx,
                 prefabs: provider.GetEnemyByName,
                 behaviour: provider.GetBehaviourByName,
                 maxHealth: provider.GetMaxHealthByType);
             _wasInit = true;
+
+            onDeath = e => Release(e.ID);
+            _bus.Subscribe(onDeath); 
         }
 
         public void Spawn(string type, float x, float y)

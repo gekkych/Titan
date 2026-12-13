@@ -39,7 +39,6 @@ namespace Code.GameSession
             if (_events.TryGetValue(type, out var ex))
             {
                 (ex as Action<T>)?.Invoke(data);
-                UnityEngine.Debug.Log("Emitted: " + data);
             }
         }
     }

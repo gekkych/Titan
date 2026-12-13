@@ -1,37 +1,41 @@
+using System;
+using Code.GameSession;
+using Code.GameSession.Events.EventInterface;
 using UnityEngine;
 
 namespace Code.Entity.Enemy.Health
 {
-    public class HealthComponent
+    public class HealthComponent<T> where T : IDiedEvent
     {
-        public long RootID { get; init; }
-        private float health;
+        private EventBus _bus;
+        private Func<T> _makeDied;
         
+        public long RootID { get; init; }
+
+        private float _health = 0;
         public float Health
         {
-            get => health;
+            get { return _health; }
             private set
             {
                 if (_blocked) return;
-                health = value;
+                _health = value;
+                if (_health <= 0) _bus?.Emit<T>(_makeDied());
             }
         }
-        
-        public float MaxHealth { get; private set; }
+
+        public float MaxHealth { get; private set; } = 0;
 
         private bool _blocked;
 
-        public HealthComponent(float max)
-        {
-            Health = max;
-            MaxHealth = max;
-        }
+        public void Initialize(EventBus bus) => _bus = bus;
 
-        public HealthComponent(float curr, float max)
+        public void SetMaxHealth(float max)
         {
-            Health = curr;
             MaxHealth = max;
+            Health = max;
         }
+        public void SetDiedEvent(Func<T> die) => _makeDied = die;
 
         public float TakeDamage(float delta)
         {
@@ -47,6 +51,7 @@ namespace Code.Entity.Enemy.Health
         {
             if (delta < 0) delta = 0;
             var heal = Mathf.Clamp(delta, 0, MaxHealth - Health);
+            if (heal < 0) heal = 0;
             Health += heal;
 
             return delta - heal;

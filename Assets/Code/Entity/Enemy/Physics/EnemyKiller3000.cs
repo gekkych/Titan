@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Code.Core;
 using Code.Entity.Targets;
 using Code.GameSession;
+using Code.GameSession.Events.Enemy;
 using UnityEngine;
 
 namespace Code.Entity.Enemy.Physics
@@ -10,6 +11,7 @@ namespace Code.Entity.Enemy.Physics
     public class EnemyKiller3000 : MonoBehaviour, ILocatorInit<GameSessionContext>
     {
         private GameSessionContext _ctx;
+        private EventBus _bus;
         private TargetProvider _provider;
         private EnemyManager _manager;
 
@@ -21,6 +23,7 @@ namespace Code.Entity.Enemy.Physics
         public void Initialize(GameSessionContext l)
         {
             _ctx = l;
+            _bus = _ctx.Get<EventBus>();
             _manager = _ctx.Get<EnemyManager>();
             _provider = _ctx.Get<TargetProvider>();
         }
@@ -38,7 +41,7 @@ namespace Code.Entity.Enemy.Physics
                     toRemove.Add(e);
                 }
             }
-            foreach(var e in toRemove) _manager.Release(e);
+            foreach(var e in toRemove) _bus?.Emit<EnemyDiedEvent>(new EnemyDiedEvent(e.ID));
         }
     }
 }
